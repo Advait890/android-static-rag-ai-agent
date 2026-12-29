@@ -1,0 +1,96 @@
+# VMM Mobile Recon - Configuration
+# OWASP MASTG-based Android Static Analysis Harness
+
+app:
+  name: "VMM Mobile Recon"
+  version: "1.0.0"
+  description: "AI-powered Android Static Security Testing based on OWASP MASTG"
+
+# AI Engine Configuration
+ai_engines:
+  # Claude API (requires API key)
+  claude:
+    enabled: true
+    model: "claude-sonnet-4-20250514"
+    max_tokens: 4096
+    temperature: 0.1
+    # Set via environment variable ANTHROPIC_API_KEY or --claude-key flag
+    api_key: ""
+
+  # OpenAI API (requires API key)
+  openai:
+    enabled: true
+    model: "gpt-4o"
+    max_tokens: 4096
+    temperature: 0.1
+    # Set via environment variable OPENAI_API_KEY or --openai-key flag
+    api_key: ""
+
+  # Local analysis (no API key required)
+  local:
+    enabled: true
+    # Pattern-based analysis without AI
+    # Always available as fallback
+
+  # Claude App Integration (no API key required)
+  # Generates structured prompts for use with Claude consumer app (claude.ai)
+  claude_app:
+    enabled: true
+    # Chunk size for findings to paste into Claude app
+    chunk_size: 3000
+    # Generate interactive analysis prompts
+    generate_prompts: true
+
+# Analysis Configuration
+analysis:
+  # Decompiler to use: apktool, jadx, or both
+  decompiler: "both"
+  # Maximum file size to analyze (bytes)
+  max_file_size: 10485760  # 10MB
+  # File extensions to scan for code analysis
+  code_extensions:
+    - ".java"
+    - ".kt"
+    - ".xml"
+    - ".json"
+    - ".properties"
+    - ".smali"
+  # Ignore patterns
+  ignore_patterns:
+    - "*/android/support/*"
+    - "*/androidx/*"
+    - "*/google/android/*"
+    - "*/kotlin/reflect/*"
+    - "*/kotlinx/*"
+
+# OWASP MASTG Test Categories
+mastg_categories:
+  - id: "MASVS-STORAGE"
+    name: "Data Storage"
+    enabled: true
+  - id: "MASVS-CRYPTO"
+    name: "Cryptography"
+    enabled: true
+  - id: "MASVS-AUTH"
+    name: "Authentication & Authorization"
+    enabled: true
+  - id: "MASVS-NETWORK"
+    name: "Network Communication"
+    enabled: true
+  - id: "MASVS-PLATFORM"
+    name: "Platform Interaction"
+    enabled: true
+  - id: "MASVS-CODE"
+    name: "Code Quality"
+    enabled: true
+  - id: "MASVS-RESILIENCE"
+    name: "Resilience"
+    enabled: true
+
+# Output Configuration
+output:
+  format: "all"  # html, json, claude_app, all
+  directory: "./reports"
+  include_evidence: true
+  include_remediation: true
+  severity_threshold: "info"  # critical, high, medium, low, info

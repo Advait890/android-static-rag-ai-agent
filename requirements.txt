@@ -1,0 +1,5 @@
+PyYAML>=6.0
+# Optional - for Claude API engine
+anthropic>=0.40.0
+# Optional - for OpenAI API engine
+openai>=1.50.0
