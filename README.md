@@ -4,6 +4,9 @@
 
 A comprehensive static analysis harness for Android APK files that combines rule-based pattern matching with AI-powered analysis using Claude, OpenAI, or the free Claude consumer app (no API key required).
 
+Developed by **Advait Khatu**
+
+
 ## Features
 
 - **OWASP MASTG Compliance**: 30+ test rules covering all 7 MASVS categories
